@@ -2,8 +2,18 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
 .venv/
-.env
-.env.*
 dist/
 build/
+
+# Segredos locais — o exemplo é versionado de propósito.
+.env
+.env.*
+!.env.example
+
+# Artefatos de teste/cobertura
+.coverage
+.coverage.*
+htmlcov/

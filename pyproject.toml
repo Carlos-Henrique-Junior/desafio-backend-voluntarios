@@ -1,28 +1,74 @@
 [project]
 name = "desafio-backend"
 version = "0.1.0"
-description = ""
+description = "API de gerenciamento de voluntários com FastAPI, SQLAlchemy async e Alembic"
 authors = [
-    {name = "Carlos Henrique Junior",email = "chjunior05@gmail.com"}
+    { name = "Carlos Henrique Junior", email = "chjunior05@gmail.com" }
 ]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.13,<4.0"
 dependencies = [
-    "fastapi (>=0.121.1,<0.122.0)",
+    "fastapi[standard] (>=0.121.1,<0.122.0)",
     "uvicorn (>=0.38.0,<0.39.0)",
     "pydantic (>=2.12.4,<3.0.0)",
+    "pydantic-settings (>=2.7.0,<3.0.0)",
     "email-validator (>=2.3.0,<3.0.0)",
-    "sqlalchemy (>=2.1.6,<3.0.0)",
-    "psycopg[binary] (>=3.3.6,<4.0.0)"
+    "sqlalchemy[asyncio] (>=2.1.6,<3.0.0)",
+    "psycopg[binary] (>=3.3.6,<4.0.0)",
+    "alembic (>=1.16.0,<2.0.0)",
 ]
-
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
+[tool.poetry]
+packages = [{ include = "volunteers_api" }]
+
 [dependency-groups]
 dev = [
     "pytest (>=9.0.1,<10.0.0)",
-    "httpx (>=0.28.1,<0.29.0)"
+    "pytest-asyncio (>=1.2.0,<2.0.0)",
+    "pytest-cov (>=7.0.0,<8.0.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "aiosqlite (>=0.21.0,<1.0.0)",
+    "asgi-lifespan (>=2.1.0,<3.0.0)",
+    "ruff (>=0.14.0,<1.0.0)",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers --cov=volunteers_api --cov-branch --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+source = ["volunteers_api"]
+concurrency = ["greenlet", "thread"]
+omit = ["volunteers_api/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["volunteers_api", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+ignore = ["RUF001", "RUF002"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["volunteers_api"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Body",
+    "fastapi.Depends",
+    "fastapi.Path",
+    "fastapi.Query",
 ]
