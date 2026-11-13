@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{% if voluntario %}Editar voluntário{% else %}Novo voluntário{% endif %} — Voluntários{% endblock %}
+
+{% block content %}
+<section class="card narrow">
+  <h1>{% if voluntario %}Editar voluntário{% else %}Novo voluntário{% endif %}</h1>
+
+  {% if erro %}
+  <p class="alert" role="alert">{{ erro }}</p>
+  {% endif %}
+
+  <form method="post" action="{% if voluntario %}/painel/voluntarios/{{ voluntario.id }}{% else %}/painel/voluntarios{% endif %}" class="form">
+    <label>
+      Nome
+      <input type="text" name="name" required autofocus maxlength="100"
+        value="{% if voluntario %}{{ voluntario.name }}{% elif valores %}{{ valores.name }}{% endif %}">
+    </label>
+
+    <label>
+      E-mail
+      <input type="email" name="email" required maxlength="254"
+        value="{% if voluntario %}{{ voluntario.email }}{% elif valores %}{{ valores.email }}{% endif %}">
+    </label>
+
+    <label>
+      Telefone
+      <input type="text" name="telefone" inputmode="numeric" required placeholder="21999999999"
+        value="{% if voluntario %}{{ voluntario.telefone }}{% elif valores %}{{ valores.telefone }}{% endif %}">
+      <span class="hint">10 ou 11 dígitos, com DDD.</span>
+    </label>
+
+    <label>
+      Cargo pretendido
+      <input type="text" name="cargo_pretendido" required maxlength="100"
+        value="{% if voluntario %}{{ voluntario.cargo_pretendido }}{% elif valores %}{{ valores.cargo_pretendido }}{% endif %}">
+    </label>
+
+    <label>
+      Disponibilidade
+      <select name="disponibilidade" class="search select" required>
+        {% for valor, rotulo in periodos %}
+        <option value="{{ valor }}"
+          {% if voluntario and voluntario.disponibilidade.value == valor %}selected{% elif valores and valores.disponibilidade == valor %}selected{% endif %}>{{ rotulo }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">{% if voluntario %}Salvar{% else %}Cadastrar{% endif %}</button>
+      <a class="btn btn-ghost" href="/painel">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+<div id="tabela">
+  {% if voluntarios %}
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th scope="col">Nome</th>
+        <th scope="col">Contato</th>
+        <th scope="col">Cargo pretendido</th>
+        <th scope="col">Disponibilidade</th>
+        <th scope="col" class="right">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for voluntario in voluntarios %}
+      <tr>
+        <td><strong>{{ voluntario.name }}</strong></td>
+        <td class="desc">
+          {{ voluntario.email }}<br>
+          <span class="mono">{{ voluntario.telefone }}</span>
+        </td>
+        <td>{{ voluntario.cargo_pretendido }}</td>
+        <td><span class="tag">{{ voluntario.disponibilidade|rotulo_disponibilidade }}</span></td>
+        <td class="right">
+          <a class="btn btn-ghost btn-sm" href="/painel/voluntarios/{{ voluntario.id }}/editar">Editar</a>
+          <button
+            class="btn btn-danger btn-sm"
+            type="button"
+            hx-post="/painel/voluntarios/{{ voluntario.id }}/excluir?q={{ termo|urlencode }}&periodo={{ periodo|urlencode }}"
+            hx-confirm="Remover {{ voluntario.name }} da lista?"
+            hx-target="#tabela"
+            hx-swap="outerHTML">Excluir</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">{% if termo or periodo %}Nenhum voluntário para esse filtro.{% else %}Nenhum voluntário cadastrado ainda.{% endif %}</p>
+  {% endif %}
+</div>

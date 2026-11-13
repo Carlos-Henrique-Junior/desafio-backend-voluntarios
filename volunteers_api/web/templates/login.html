@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Entrar — Voluntários{% endblock %}
+
+{% block content %}
+<section class="card narrow">
+  <h1>Entrar no painel</h1>
+  <p class="muted">Informe o token administrativo da API. Ele não é gravado no navegador: a sessão guarda apenas uma assinatura com validade de 4 horas.</p>
+
+  {% if erro %}
+  <p class="alert" role="alert">{{ erro }}</p>
+  {% endif %}
+
+  <form method="post" action="/login" class="form">
+    <label>
+      Token administrativo
+      <input type="password" name="token" autocomplete="current-password" required autofocus>
+      <span class="hint">É o valor de <code>VOLUNTEER_API_TOKEN</code>.</span>
+    </label>
+    <button class="btn btn-primary" type="submit">Entrar</button>
+  </form>
+</section>
+{% endblock %}
