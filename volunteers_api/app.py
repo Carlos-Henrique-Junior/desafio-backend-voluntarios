@@ -2,12 +2,17 @@
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from volunteers_api.database import create_engine, create_session_factory
 from volunteers_api.routers import health, volunteers
 from volunteers_api.settings import Settings, load_settings
+from volunteers_api.web import routes as web
+
+BASE_DIR = Path(__file__).resolve().parent
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -40,6 +45,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.settings = settings
     application.include_router(health.router)
     application.include_router(volunteers.router)
+
+    # Interface HTML: a API JSON em /voluntarios não muda. O painel vive em
+    # /painel e o acesso em /login, sem sombrear nenhuma rota existente.
+    application.mount(
+        "/static",
+        StaticFiles(directory=str(BASE_DIR / "web" / "static")),
+        name="static",
+    )
+    application.include_router(web.router)
     return application
 
 

@@ -17,3 +17,6 @@ build/
 .coverage
 .coverage.*
 htmlcov/
+
+# Banco local de desenvolvimento
+*.db

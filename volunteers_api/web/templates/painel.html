@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Painel — Voluntários{% endblock %}
+
+{% block content %}
+{% if flash_ok %}<p class="note ok" role="status">{{ flash_ok }}</p>{% endif %}
+{% if flash_erro %}<p class="note err" role="alert">{{ flash_erro }}</p>{% endif %}
+
+<div class="head">
+  <div>
+    <h1>Voluntários</h1>
+    <p class="muted">Cadastro, busca e edição na mesma base da API. A exclusão é lógica: o registro sai da lista e permanece no banco.</p>
+  </div>
+  <a class="btn btn-primary" href="/painel/voluntarios/novo">Novo voluntário</a>
+</div>
+
+<section class="stats" aria-label="Resumo">
+  <div class="stat"><span class="stat-label">Ativos</span><strong>{{ resumo.total }}</strong></div>
+  <div class="stat"><span class="stat-label">Manhã</span><strong>{{ resumo.por_periodo['manha'] }}</strong></div>
+  <div class="stat"><span class="stat-label">Tarde</span><strong>{{ resumo.por_periodo['tarde'] }}</strong></div>
+  <div class="stat"><span class="stat-label">Noite</span><strong>{{ resumo.por_periodo['noite'] }}</strong></div>
+</section>
+
+<div class="toolbar filters">
+  <input
+    class="search"
+    type="search"
+    name="q"
+    value="{{ termo }}"
+    placeholder="Buscar por nome ou e-mail"
+    autocomplete="off"
+    hx-get="/painel/voluntarios"
+    hx-trigger="keyup changed delay:350ms, search"
+    hx-target="#tabela"
+    hx-swap="outerHTML"
+    hx-include="closest .filters">
+
+  <select
+    class="search select"
+    name="periodo"
+    hx-get="/painel/voluntarios"
+    hx-trigger="change"
+    hx-target="#tabela"
+    hx-swap="outerHTML"
+    hx-include="closest .filters">
+    <option value="">Todos os períodos</option>
+    {% for valor, rotulo in periodos %}
+    <option value="{{ valor }}" {% if periodo == valor %}selected{% endif %}>{{ rotulo }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+{% include "_tabela.html" %}
+{% endblock %}
